@@ -1,0 +1,504 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رحلة النور</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: night-sky adventure. Full-screen starfield, glass panels, one golden light as the single bold element. */
+:root{
+  --ink:#0A0D2C; --deep:#161A5C; --glow:#3A3FB0;
+  --gold:#FFC53D; --gold2:#FF9A1F; --mint:#3FE0B5; --rose:#FF5C7A; --cream:#FFF3D1;
+  --glass:rgba(255,255,255,.08); --glass2:rgba(255,255,255,.14); --line:rgba(255,226,150,.28);
+  --display:"Reem Kufi","Tajawal",system-ui,sans-serif; --body:"Tajawal",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% 0%,var(--deep) 0%,var(--ink) 62%) var(--ink);
+  color:var(--cream); font-family:var(--body); font-size:17px; line-height:1.6;
+  padding-block:14px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden; user-select:none; -webkit-user-select:none;
+}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0} #fx{z-index:50}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.screen{display:none} .screen.on{display:block;animation:rise .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:8px 0 4px}
+.scene{position:relative;height:230px;margin:0 auto;max-width:520px}
+.rays{position:absolute;left:50%;top:34px;width:300px;height:300px;margin-left:-150px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,197,61,.34) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 68%);mask:radial-gradient(circle,#000 8%,transparent 68%);
+  animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.starcore{animation:pulse 3.2s ease-in-out infinite;transform-origin:260px 78px}
+@keyframes pulse{50%{transform:scale(1.12);filter:brightness(1.25)}}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,13vw,76px);line-height:1.05;margin:0;
+  background:linear-gradient(180deg,#fff7d6,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(255,170,40,.55))}
+.tag{margin:6px auto 0;max-width:30ch;color:#d9d6ff;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 30px;border-radius:999px;
+  font-family:var(--display);font-weight:700;font-size:21px;color:#3a2200;
+  background:linear-gradient(180deg,#ffe59a,var(--gold) 50%,var(--gold2));
+  box-shadow:0 6px 0 #b86d00,0 12px 30px rgba(255,170,40,.4),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b86d00,0 4px 14px rgba(255,170,40,.4),inset 0 2px 0 rgba(255,255,255,.7)}
+.btn.ghost{color:var(--cream);background:var(--glass2);box-shadow:0 0 0 1.5px var(--line) inset;font-size:18px;min-height:48px}
+.btn.ghost:active{transform:scale(.97)}
+.cta{margin:18px 0 6px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:var(--glass);box-shadow:0 0 0 1px var(--line) inset;font-weight:700}
+.pill svg{width:20px;height:20px}
+
+/* map */
+.mapttl{font-family:var(--display);font-size:24px;margin:26px 4px 12px;color:var(--gold)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{position:relative;text-align:right;padding:16px 14px 14px;border-radius:22px;min-height:132px;display:flex;flex-direction:column;gap:4px;
+  background:linear-gradient(160deg,hsla(var(--h),80%,60%,.28),rgba(255,255,255,.05));
+  box-shadow:0 0 0 1.5px hsla(var(--h),90%,75%,.45) inset,0 10px 26px rgba(0,0,0,.35);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px;color:#2b1700;
+  background:radial-gradient(circle at 35% 30%,#fff,hsl(var(--h),95%,68%) 55%,hsl(var(--h),80%,48%));box-shadow:0 4px 12px hsla(var(--h),90%,60%,.6)}
+.tile b{font-family:var(--display);font-size:19px;line-height:1.25;margin-top:4px}
+.tile small{color:#cfcdf5;font-size:14px}
+.tile .st{margin-top:auto;display:flex;gap:3px}
+.tile .st svg{width:22px;height:22px}
+.tile.lock{filter:grayscale(.9) brightness(.7);pointer-events:none}
+.tile.lock::after{content:"";position:absolute;left:14px;top:14px;width:26px;height:26px;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff3d1' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2' fill='%23fff3d1' fill-opacity='.25'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.tile.cur{animation:glowtile 2.4s ease-in-out infinite}
+@keyframes glowtile{50%{box-shadow:0 0 0 2px var(--gold) inset,0 0 34px rgba(255,197,61,.55)}}
+.foot{text-align:center;color:#a9a6dd;font-size:14px;margin-top:26px}
+
+/* play */
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);box-shadow:0 0 0 1.5px var(--line) inset;flex:none}
+.ibtn svg{width:22px;height:22px}
+.prog{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),#b6ffe9);box-shadow:0 0 14px var(--mint);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.hearts{display:flex;gap:3px;flex:none}
+.hearts svg{width:28px;height:28px;transition:transform .3s}
+.hearts .gone{filter:grayscale(1) brightness(.5);transform:scale(.75)}
+.lvname{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 4px 10px}
+.lvname h2{font-family:var(--display);font-size:26px;margin:0;color:var(--gold)}
+.lvname span{color:#cfcdf5}
+.card{position:relative;padding:22px 18px 20px;border-radius:28px;
+  background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  box-shadow:0 0 0 1.5px var(--line) inset,0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.q{font-size:clamp(20px,5.4vw,27px);font-weight:700;line-height:1.7;margin:0 0 16px}
+.ref{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:99px;background:rgba(255,197,61,.18);color:var(--gold);font-size:15px}
+.sentence{font-size:clamp(21px,5.6vw,28px);font-weight:700;line-height:2.4}
+.slot{display:inline-block;min-width:76px;margin:0 4px;padding:0 12px;border-radius:12px;text-align:center;vertical-align:middle;line-height:1.7;
+  border:2.5px dashed rgba(255,226,150,.55);background:rgba(0,0,0,.22);color:transparent;transition:.25s}
+.slot.ok{color:#05352a;border:2.5px solid var(--mint);background:linear-gradient(180deg,#9bf5dc,var(--mint));box-shadow:0 0 22px rgba(63,224,181,.6);animation:pop .4s}
+.slot.next{border-color:var(--gold);animation:blink 1.1s infinite}
+@keyframes blink{50%{background:rgba(255,197,61,.22)}}
+@keyframes pop{40%{transform:scale(1.25)}}
+.bank{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.chip{min-height:50px;padding:6px 22px;border-radius:16px;font-weight:800;font-size:21px;color:#3a2200;
+  background:linear-gradient(180deg,#fff0bd,var(--gold));box-shadow:0 5px 0 #b3780e,0 8px 16px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+.chip:active{transform:translateY(4px);box-shadow:0 1px 0 #b3780e}
+.chip.used{visibility:hidden}
+.chip.bad{animation:shake .4s;background:linear-gradient(180deg,#ffb3c0,var(--rose))}
+.opts{display:grid;gap:12px}
+.opt{min-height:60px;padding:10px 18px;text-align:right;border-radius:18px;font-weight:700;font-size:clamp(18px,4.8vw,22px);
+  background:var(--glass2);box-shadow:0 0 0 1.5px var(--line) inset,0 5px 0 rgba(0,0,0,.3);transition:transform .1s,background .2s}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:linear-gradient(180deg,#9bf5dc,var(--mint));color:#05352a;box-shadow:0 0 26px rgba(63,224,181,.65),0 5px 0 #17886c}
+.opt.no{background:rgba(255,92,122,.35);box-shadow:0 0 0 2px var(--rose) inset;opacity:.7;animation:shake .4s;pointer-events:none}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{min-height:96px;text-align:center;font-family:var(--display);font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.opts.tf svg{width:40px;height:40px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who .opt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;font-size:19px}
+.who svg{width:76px;height:76px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols .opt{min-height:68px;font-size:clamp(15px,4vw,19px);padding:8px 12px;display:flex;align-items:center}
+.cols .opt.sel{background:linear-gradient(180deg,#ffe9a8,var(--gold));color:#3a2200;box-shadow:0 0 24px rgba(255,197,61,.6),0 5px 0 #b3780e}
+.cols .opt.done{pointer-events:none;color:#05352a;background:linear-gradient(180deg,#9bf5dc,var(--mint));box-shadow:0 0 18px rgba(63,224,181,.5)}
+.fb{min-height:54px;margin-top:16px;text-align:center;font-family:var(--display);font-size:26px;font-weight:700;opacity:0;transition:.3s}
+.fb.show{opacity:1;animation:pop .45s}
+.fb.good{color:var(--mint);text-shadow:0 0 18px rgba(63,224,181,.7)} .fb.bad{color:var(--rose)}
+.fb small{display:block;font-family:var(--body);font-size:16px;font-weight:500;color:var(--cream)}
+
+/* result */
+.res{text-align:center;padding-top:10px}
+.res h2{font-family:var(--display);font-size:38px;margin:6px 0;color:var(--gold)}
+.bigstars{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.bigstars svg{width:84px;height:84px;filter:drop-shadow(0 6px 16px rgba(255,170,40,.7));animation:starin .6s cubic-bezier(.2,1.6,.4,1) both}
+.bigstars svg:nth-child(2){animation-delay:.18s;margin-top:-18px} .bigstars svg:nth-child(3){animation-delay:.36s}
+@keyframes starin{from{transform:scale(0) rotate(-120deg);opacity:0}}
+.prayer{margin:18px 0 6px;text-align:right;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:0 0 0 1.5px var(--line) inset}
+.prayer b{display:block;font-family:var(--display);color:var(--gold);font-size:20px;margin-bottom:4px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div class="wrap" dir="rtl" lang="ar">
+
+<section class="screen on" id="home">
+  <div class="hero">
+    <div class="scene">
+      <div class="rays"></div>
+      <svg viewBox="0 0 520 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3fae"/><stop offset="1" stop-color="#1a1d66"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d8a"/><stop offset="1" stop-color="#10134a"/></linearGradient>
+          <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1e66"/><stop offset="1" stop-color="#0a0d2c"/></linearGradient>
+          <radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient>
+        </defs>
+        <path d="M0 150 Q90 96 190 140 T360 128 T520 140 V230 H0Z" fill="url(#h1)"/>
+        <path d="M0 176 Q120 126 250 168 T520 160 V230 H0Z" fill="url(#h2)"/>
+        <g fill="#0f1255"><rect x="408" y="118" width="7" height="44"/><ellipse cx="411" cy="108" rx="30" ry="22"/><ellipse cx="392" cy="122" rx="20" ry="13"/><ellipse cx="430" cy="124" rx="20" ry="13"/></g>
+        <path d="M0 200 Q140 168 280 194 T520 190 V230 H0Z" fill="url(#h3)"/>
+        <g class="starcore"><path d="M260 20 L271 62 L314 78 L271 94 L260 136 L249 94 L206 78 L249 62Z" fill="url(#sg)"/><circle cx="260" cy="78" r="9" fill="#fff"/></g>
+        <g fill="#fff3d1" opacity=".9"><circle cx="70" cy="50" r="2"/><circle cx="120" cy="24" r="1.6"/><circle cx="440" cy="40" r="2"/><circle cx="480" cy="86" r="1.6"/><circle cx="36" cy="96" r="1.6"/></g>
+      </svg>
+    </div>
+    <h1>رحلة النور</h1>
+    <p class="tag">اكتشف قصص الكتاب المقدس وحلّ التحديات واجمع النجوم</p>
+    <div class="stats">
+      <span class="pill" id="pStars"></span><span class="pill" id="pLv"></span>
+    </div>
+    <div class="cta"><button class="btn" id="goBtn">ابدأ الرحلة</button></div>
+  </div>
+  <div class="mapttl">محطات الرحلة</div>
+  <div class="map" id="map"></div>
+  <p class="foot">كل محطة لها ثلاث قلوب. كلما أخطأت أقل، حصلت على نجوم أكثر.</p>
+</section>
+
+<section class="screen" id="play">
+  <div class="hud">
+    <button class="ibtn" id="quit" aria-label="الخروج">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff3d1" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="hearts" id="hearts"></div>
+    <button class="ibtn" id="snd" aria-label="الصوت"></button>
+  </div>
+  <div class="lvname"><h2 id="lvTitle"></h2><span id="lvCount"></span></div>
+  <div class="card" id="card"><div id="stage"></div><div class="fb" id="fb"></div></div>
+</section>
+
+<section class="screen" id="result">
+  <div class="card res" id="resBox"></div>
+</section>
+
+</div>
+<script>
+"use strict";
+/* ---------- بيانات اللعبة ---------- */
+const PRAISE=["أحسنت!","ممتاز!","برافو!","عظيم!","رائع!"];
+const PRAYER_ZACCHAEUS={t:"صلاة زكا",x:"يا رب يسوع المسيح، أشكرك لأنك أحببت زكا رغم أخطائه، وذهبت إلى بيته. ساعدني أن لا أستسلم للصعوبات، وأن أفكر وأجتهد مثل زكا لأقترب منك، وأن أعتمد عليك في كل شيء. آمين."};
+const PRAYER_JOHN={t:"صلاة يوحنا المعمدان",x:"إلهنا الصالح، نشكرك لأنك أرسلت يوحنا المعمدان ليعدّ الطريق لمجيئك. ساعدنا أن نعيش حياة توبة حقيقية، ونكون مستعدين لاستقبالك في قلوبنا، ونشهد لك بشجاعة أنك حمل الله الذي يرفع خطية العالم. آمين."};
+
+const WHO={
+  gabriel:{n:"الملاك جبرائيل",robe:"#f4f1ff",wings:1,hair:"#f2d27a"},
+  john:{n:"يوحنا المعمدان",robe:"#a9743a",hair:"#4a2b14",beard:"#4a2b14"},
+  zechariah:{n:"زكريا",robe:"#4a63c9",hair:"#e9e9f2",beard:"#e9e9f2"},
+  elizabeth:{n:"أليصابات",robe:"#b85aa6",veil:"#7a3a8c"}
+};
+
+const LEVELS=[
+{h:48,title:"أكمل الآيات",sub:"اختر الكلمة الناقصة",type:"build",items:[
+  {parts:["هوذا",["حمل"],"الله الذي يرفع",["خطية"],"العالم!"],bank:["خروف","ذنب"],ref:"يوحنا ١: ٢٩"},
+  {parts:["فَاخْضَعُوا",["لله"],". قاوِمُوا",["إبليس"],"فَيَهْرُبَ مِنْكُمْ."],bank:["الملك","هيرودس"],ref:"يعقوب ٤: ٧"},
+  {parts:["الرَّبُّ",["معك"],"يَا",["جبار"],"الْبَأْسِ!"],bank:["أمامك","ملك"],ref:"القضاة ٦: ١٢"}]},
+{h:170,title:"اختر الإجابة",sub:"إجابة واحدة صحيحة",type:"mcq",items:[
+  {q:"هوذا ____ الله الذي يرفع خطية العالم!",o:["خروف","حمل","ملك"],a:"حمل"},
+  {q:"ماذا يحدث عندما نقاوم إبليس؟",o:["يساعدنا","يهرب منا","يتجاهلنا"],a:"يهرب منا"},
+  {q:"ماذا يعطي الرب لمن يكون أمينًا إلى الموت؟",o:["خبزًا من السماء","إكليل الحياة","كنزًا في الأرض"],a:"إكليل الحياة"}]},
+{h:265,title:"رتّب الآية",sub:"اضغط الكلمات بالترتيب",type:"build",strict:1,items:[
+  {order:["هوذا","حمل","الله","الذي","يرفع","خطية","العالم"],ref:"يوحنا ١: ٢٩"},
+  {order:["الرب","معك","يا","جبار","البأس"],ref:"القضاة ٦: ١٢"},
+  {order:["فاخضعوا","لله","قاوموا","إبليس","فيهرب","منكم"],ref:"يعقوب ٤: ٧"}]},
+{h:330,title:"زكا العشار",sub:"صِل كل عبارة بما يناسبها",type:"match",prayer:PRAYER_ZACCHAEUS,items:[{pairs:[
+  ["زكا كان يعمل","رئيسًا للعشارين"],
+  ["زكا لم يستطع رؤية يسوع","لأن قامته كانت قصيرة"],
+  ["صعد زكا إلى شجرة","ليرى الرب يسوع"],
+  ["زكا قرر أن يعطي","نصف أمواله للمساكين"],
+  ["الرب يسوع فرح","لأن زكا تاب وتغيّر"],
+  ["الرب يسوع قال لزكا","اليوم أمكث في بيتك"]]}]},
+{h:20,title:"من هو؟",sub:"اختر الشخصية الصحيحة",type:"who",prayer:PRAYER_JOHN,items:[
+  {q:"بشّر زكريا بميلاد يوحنا المعمدان.",a:"gabriel"},
+  {q:"هيّأ الطريق للرب.",a:"john"},
+  {q:"زوج أليصابات.",a:"zechariah"},
+  {q:"يتقدم بروح إيليا.",a:"john"},
+  {q:"والدة يوحنا المعمدان.",a:"elizabeth"},
+  {q:"سألوه: من أنت؟",a:"john"}]},
+{h:140,title:"صح أم خطأ",sub:"احكم على كل عبارة",type:"tf",items:[
+  {q:"وُلد القديس أبانوب في قرية نهيسة بمحافظة أسيوط.",a:false,fix:"وُلد القديس أبانوب في قرية نهيسة بمحافظة الغربية."},
+  {q:"ذهبت العائلة المقدسة إلى الأردن هروبًا من الملك هيرودس.",a:false,fix:"ذهبت العائلة المقدسة إلى مصر."},
+  {q:"طوبى للجياع والعطاش إلى البر، لأنهم يشبعون.",a:true},
+  {q:"صلى إيليا فنزلت نار من السماء أحرقت الثور الذي قدمه كذبيحة.",a:true}]},
+{h:200,title:"أكمل العبارات",sub:"املأ الفراغ بالكلمة الصحيحة",type:"build",items:[
+  {parts:["وُلد السيد المسيح في بيت",["لحم"],"."],bank:["عنيا","الناصرة"]},
+  {parts:["قال",["الملاك"],"ليوسف: خذ الصبي وأمه واهرب إلى",["مصر"],"."],bank:["هيرودس","الأردن"]},
+  {parts:["كان رجل في أورشليم اسمه",["سمعان"],"، وهذا الرجل كان بارًّا تقيًّا."],bank:["زكريا","يوسف"]},
+  {parts:["أستطيع كل شيء في",["المسيح"],"الذي يقويني."],bank:["الغراب","الملاك"]}]},
+{h:300,title:"تحدّي الكنز",sub:"الجولة الأخيرة",type:"mcq",items:[
+  {q:"كان ____ يحضر خبزًا ولحمًا لإيليا.",o:["الملك","الخادم","الغراب","الحمام"],a:"الغراب"},
+  {q:"سافر يوسف النجار مع القديسة العذراء مريم من الناصرة إلى ____",o:["الجليل","بيت لحم","السامرة","بيت عنيا"],a:"بيت لحم"},
+  {q:"«الآن تُطلقُ عبدك يا سيد حسب قولك بـ ____»",o:["محبة","سرعة","سَلام","هدوء"],a:"سَلام"},
+  {q:"كان زكا يعمل ____",o:["رئيس العشارين","قاضي القضاة","معلمًا بالهيكل","وزير الملك"],a:"رئيس العشارين"},
+  {q:"ماذا قال الملاك ليوسف النجار بعد موت الملك هيرودس؟",o:["قم وخذ الصبي وأمه واذهب إلى أرض إسرائيل","ابقَ في مصر إلى الأبد","اذهب إلى بابل"],a:"قم وخذ الصبي وأمه واذهب إلى أرض إسرائيل"},
+  {q:"دلّل على اعتماد زكا على نفسه حتى يرى السيد المسيح.",o:["ركض وصعد إلى شجرة جميز","انتظر في بيته","طلب من الناس أن يحملوه"],a:"ركض وصعد إلى شجرة جميز"}]}
+];
+
+/* ---------- أدوات ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+let S={unlocked:1,stars:{},sound:true};
+try{const r=localStorage.getItem("nour-save");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("nour-save",JSON.stringify(S))}catch(e){}};
+
+const starSvg=(on=true)=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.5 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z" fill="${on?"#FFC53D":"rgba(255,255,255,.16)"}" stroke="${on?"#ff9a1f":"rgba(255,255,255,.25)"}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const heartSvg=`<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.8 12 21 12 21z" fill="#ff5c7a" stroke="#ffb3c0" stroke-width="1.4"/><path d="M7 9.5a2.6 2.6 0 0 1 2.4-1.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+const checkSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+const crossSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+const sndSvg=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff3d1" fill-opacity=".25"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+
+function avatar(k){
+  const w=WHO[k],skin="#f3c9a0";
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+  ${w.wings?`<g fill="#fff" opacity=".92"><ellipse cx="22" cy="58" rx="15" ry="26" transform="rotate(18 22 58)"/><ellipse cx="78" cy="58" rx="15" ry="26" transform="rotate(-18 78 58)"/></g>`:""}
+  ${w.veil?`<path d="M28 48Q24 18 50 18Q76 18 72 48L82 86Q50 70 18 86Z" fill="${w.veil}"/>`:""}
+  <path d="M16 100Q18 62 50 60Q82 62 84 100Z" fill="${w.robe}"/>
+  <circle cx="50" cy="42" r="17" fill="${skin}"/>
+  ${w.hair&&!w.veil?`<path d="M32 42Q32 20 50 20Q68 20 68 42Q60 31 50 31Q40 31 32 42Z" fill="${w.hair}"/>`:""}
+  ${w.beard?`<path d="M34 46Q50 76 66 46Q50 56 34 46Z" fill="${w.beard}"/>`:""}
+  ${w.veil?`<path d="M34 44Q50 30 66 44Q66 34 50 30Q34 34 34 44Z" fill="${w.veil}"/>`:""}
+  <circle cx="43.5" cy="42" r="2" fill="#2b1700"/><circle cx="56.5" cy="42" r="2" fill="#2b1700"/>
+  <path d="M44 49Q50 54 56 49" stroke="#8a4b2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="17" rx="19" ry="5.5" fill="none" stroke="#FFC53D" stroke-width="3.2"/></svg>`;
+}
+
+/* ---------- الصوت ---------- */
+let AC=null;
+function tone(f,d=.15,type="sine",t0=0,v=.18){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+const sfx={
+  tap:()=>tone(520,.07,"triangle"),
+  good:()=>{tone(660,.12,"triangle");tone(880,.18,"triangle",.1)},
+  bad:()=>{tone(200,.25,"sawtooth",0,.1);tone(150,.3,"sawtooth",.12,.1)},
+  win:()=>[523,659,784,1047,1318].forEach((f,i)=>tone(f,.28,"triangle",i*.11)),
+  lose:()=>[392,330,262].forEach((f,i)=>tone(f,.3,"sine",i*.16))
+};
+
+/* ---------- خلفية النجوم ---------- */
+const bg=$("#bg"),bx=bg.getContext("2d");let stars=[],W=0,H=0;
+function sizeBg(){const r=devicePixelRatio||1;W=bg.width=innerWidth*r;H=bg.height=innerHeight*r;
+  stars=Array.from({length:Math.round(innerWidth*innerHeight/9000)+40},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*r,p:Math.random()*6.28,s:Math.random()*.02+.006}))}
+function drawBg(t){
+  bx.clearRect(0,0,W,H);
+  for(const s of stars){const a=.35+.65*Math.abs(Math.sin(s.p+t*s.s*.06));bx.globalAlpha=a;bx.fillStyle="#fff3d1";bx.beginPath();bx.arc(s.x,s.y,s.r,0,6.28);bx.fill()}
+  bx.globalAlpha=1;if(!reduce)requestAnimationFrame(drawBg);
+}
+addEventListener("resize",sizeBg);sizeBg();requestAnimationFrame(drawBg);
+
+/* ---------- قصاصات الاحتفال ---------- */
+const fx=$("#fx"),fc=fx.getContext("2d");let bits=[],running=false;
+function burst(n=70,y=.35){
+  if(reduce)return;
+  const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;
+  const cols=["#FFC53D","#3FE0B5","#FF5C7A","#fff3d1","#8f94ff"];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(Math.random()*9+4)*r;
+    bits.push({x:fx.width/2,y:fx.height*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*r,w:(Math.random()*8+5)*r,h:(Math.random()*5+3)*r,rot:Math.random()*6,vr:Math.random()*.3-.15,c:cols[i%5],life:1})}
+  if(!running){running=true;requestAnimationFrame(stepFx)}
+}
+function stepFx(){
+  fc.clearRect(0,0,fx.width,fx.height);
+  bits=bits.filter(b=>b.life>0&&b.y<fx.height+40);
+  for(const b of bits){b.vy+=.35*(devicePixelRatio||1);b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;b.life-=.006;
+    fc.save();fc.globalAlpha=Math.max(b.life,0);fc.translate(b.x,b.y);fc.rotate(b.rot);fc.fillStyle=b.c;fc.fillRect(-b.w/2,-b.h/2,b.w,b.h);fc.restore()}
+  if(bits.length)requestAnimationFrame(stepFx);else{running=false;fc.clearRect(0,0,fx.width,fx.height)}
+}
+
+/* ---------- الشاشات والصفحة الرئيسية ---------- */
+const screens=["home","play","result"];
+function show(id){screens.forEach(s=>$("#"+s).classList.toggle("on",s===id));scrollTo(0,0)}
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+function renderHome(){
+  $("#pStars").innerHTML=starSvg()+AR(totalStars())+" / "+AR(LEVELS.length*3);
+  const done=LEVELS.filter((_,i)=>S.stars[i]>0).length;
+  $("#pLv").textContent="المحطات: "+AR(done)+" من "+AR(LEVELS.length);
+  $("#goBtn").textContent=done?"أكمل الرحلة":"ابدأ الرحلة";
+  $("#map").innerHTML=LEVELS.map((L,i)=>{
+    const lock=i+1>S.unlocked,cur=i+1===S.unlocked&&!S.stars[i],st=S.stars[i]||0;
+    return `<button class="tile${lock?" lock":""}${cur?" cur":""}" style="--h:${L.h}" data-i="${i}" ${lock?"disabled":""}>
+      <span class="num">${AR(i+1)}</span><b>${L.title}</b><small>${L.sub}</small>
+      <span class="st">${[1,2,3].map(n=>starSvg(n<=st)).join("")}</span></button>`}).join("");
+  $("#snd").innerHTML=sndSvg(S.sound);
+}
+
+/* ---------- تشغيل مرحلة ---------- */
+let R=null;
+function startLevel(i){
+  R={i,L:LEVELS[i],qi:0,lives:3,busy:false};
+  $("#lvTitle").textContent=R.L.title;
+  show("play");drawHearts();renderQ();
+}
+function drawHearts(){
+  $("#hearts").innerHTML=[0,1,2].map(n=>`<span class="${n<R.lives?"":"gone"}" style="display:inline-flex;transition:.3s">${heartSvg}</span>`).join("")
+}
+function setProg(){
+  const n=R.L.items.length;
+  $("#progBar").style.width=(R.qi/n*100)+"%";
+  $("#lvCount").textContent=AR(Math.min(R.qi+1,n))+" من "+AR(n);
+}
+function say(txt,good,sub){
+  const f=$("#fb");f.className="fb";void f.offsetWidth;
+  f.innerHTML=txt+(sub?`<small>${sub}</small>`:"");f.className="fb show "+(good?"good":"bad");
+}
+function right(){
+  R.busy=true;sfx.good();burst(34,.3);say(PRAISE[Math.random()*PRAISE.length|0],true);
+  R.qi++;$("#progBar").style.width=(R.qi/R.L.items.length*100)+"%";
+  setTimeout(()=>{R.qi>=R.L.items.length?finish(true):renderQ()},1000);
+}
+function wrong(sub){
+  sfx.bad();R.lives--;drawHearts();
+  const c=$("#card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+  say("حاول مرة أخرى",false,sub);
+  if(R.lives<=0){R.busy=true;setTimeout(()=>finish(false),900)}
+}
+
+function renderQ(){
+  R.busy=false;setProg();$("#fb").className="fb";
+  const it=R.L.items[R.qi],st=$("#stage");
+  ({build:qBuild,mcq:qMcq,match:qMatch,who:qWho,tf:qTf})[R.L.type](it,st);
+}
+
+/* بناء الجملة: أكمل الفراغ / رتب الكلمات */
+function qBuild(it,st){
+  const strict=!!R.L.strict;
+  let parts=it.parts;
+  if(it.order)parts=it.order.map(w=>[w]);
+  const blanks=parts.filter(Array.isArray).map(a=>a[0]);
+  const words=shuffle(blanks.concat(it.bank||[]));
+  let slotNo=0;
+  const html=parts.map(p=>Array.isArray(p)?`<span class="slot" data-a="${p[0]}" data-n="${slotNo++}">${p[0]}</span>`:`<span>${p}</span>`).join(" ");
+  st.innerHTML=`<p class="q" style="margin-bottom:6px">${strict?"رتّب الكلمات لتكوّن الآية الصحيحة:":"أكمل:"}</p>
+    <div class="sentence" id="snt">${html}</div>${it.ref?`<span class="ref">${it.ref}</span>`:""}
+    <div class="bank" id="bank">${words.map(w=>`<button class="chip">${w}</button>`).join("")}</div>`;
+  const slots=[...st.querySelectorAll(".slot")];
+  const mark=()=>{slots.forEach(s=>s.classList.remove("next"));const n=slots.find(s=>!s.classList.contains("ok"));if(n)n.classList.add("next")};
+  mark();
+  st.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+    if(R.busy)return;
+    const w=ch.textContent,empty=slots.filter(s=>!s.classList.contains("ok"));
+    const target=strict?empty[0]&&empty[0].dataset.a===w?empty[0]:null:empty.find(s=>s.dataset.a===w);
+    if(target){target.classList.add("ok");ch.classList.add("used");sfx.tap();mark();
+      if(!slots.some(s=>!s.classList.contains("ok")))right()}
+    else{ch.classList.remove("bad");void ch.offsetWidth;ch.classList.add("bad");wrong(strict?"فكّر في الكلمة التي تأتي أولًا.":"هذه الكلمة لا تناسب الفراغ.")}
+  }));
+}
+
+/* اختيار من متعدد */
+function qMcq(it,st){
+  st.innerHTML=`<p class="q">${it.q}</p><div class="opts">${shuffle(it.o).map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+  st.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy)return;
+    if(b.textContent===it.a){b.classList.add("ok");right()}else{b.classList.add("no");wrong()}
+  }));
+}
+
+/* صح أم خطأ */
+function qTf(it,st){
+  st.innerHTML=`<p class="q">${it.q}</p><div class="opts tf">
+    <button class="opt" data-v="1" style="color:var(--mint)">${checkSvg}<span style="color:var(--cream)">صح</span></button>
+    <button class="opt" data-v="0" style="color:var(--rose)">${crossSvg}<span style="color:var(--cream)">خطأ</span></button></div>`;
+  st.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy)return;
+    if((b.dataset.v==="1")===it.a){b.classList.add("ok");right();if(it.fix)$("#fb").innerHTML+=`<small>${it.fix}</small>`}
+    else{b.classList.add("no");wrong(it.a?"العبارة صحيحة.":"العبارة غير صحيحة.")}
+  }));
+}
+
+/* من هو؟ */
+function qWho(it,st){
+  st.innerHTML=`<p class="q">من هو؟ ${it.q}</p><div class="who">${shuffle(Object.keys(WHO)).map(k=>`<button class="opt" data-k="${k}">${avatar(k)}<span>${WHO[k].n}</span></button>`).join("")}</div>`;
+  st.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy)return;
+    if(b.dataset.k===it.a){b.classList.add("ok");right()}else{b.classList.add("no");wrong()}
+  }));
+}
+
+/* وصّل */
+function qMatch(it,st){
+  const A=it.pairs.map((p,i)=>({t:p[0],i})),B=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
+  st.innerHTML=`<p class="q">اختر عبارة من اليمين ثم ما يناسبها من اليسار:</p><div class="cols"><div class="opts" id="ca">${A.map(a=>`<button class="opt" data-i="${a.i}">${a.t}</button>`).join("")}</div><div class="opts" id="cb">${B.map(b=>`<button class="opt" data-i="${b.i}">${b.t}</button>`).join("")}</div></div>`;
+  let sel=null,done=0;
+  st.querySelectorAll("#ca .opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy||b.classList.contains("done"))return;sfx.tap();
+    st.querySelectorAll("#ca .opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;
+  }));
+  st.querySelectorAll("#cb .opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy||!sel||b.classList.contains("done"))return;
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");sel=null;sfx.good();burst(18,.4);
+      if(++done===it.pairs.length)right()}
+    else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500);wrong("هذه ليست الإجابة المناسبة.")}
+  }));
+}
+
+/* ---------- نهاية المرحلة ---------- */
+function finish(won){
+  const i=R.i,L=R.L,last=i===LEVELS.length-1;
+  const stars=won?Math.max(1,R.lives):0;
+  if(won){
+    S.stars[i]=Math.max(S.stars[i]||0,stars);
+    S.unlocked=Math.max(S.unlocked,Math.min(i+2,LEVELS.length));
+    save();sfx.win();burst(120,.3);setTimeout(()=>burst(80,.25),500);
+  }else sfx.lose();
+  const all=last&&won&&LEVELS.every((_,k)=>S.stars[k]>0);
+  const msg=!won?"انتهت القلوب. جرّب المرحلة مرة أخرى وسوف تنجح.":
+    all?"أكملت كل المحطات! أنت بطل رحلة النور.":
+    stars===3?"بلا أي خطأ! أداء رائع.":stars===2?"أحسنت! خطأ واحد فقط.":"نجحت في المرحلة. حاول مرة أخرى لتجمع نجومًا أكثر.";
+  $("#resBox").innerHTML=`
+    <div class="bigstars">${[1,2,3].map(n=>starSvg(n<=stars)).join("")}</div>
+    <h2>${won?(all?"تهانينا!":"أحسنت!"):"لا بأس"}</h2>
+    <p style="margin:0 0 4px;font-size:19px">${msg}</p>
+    ${won&&L.prayer?`<div class="prayer"><b>${L.prayer.t}</b>${L.prayer.x}</div>`:""}
+    <div class="acts">
+      ${won&&!last?`<button class="btn" id="rNext">المرحلة التالية</button>`:""}
+      <button class="btn ghost" id="rAgain">${won?"العب مرة أخرى":"حاول مرة أخرى"}</button>
+      <button class="btn ghost" id="rHome">القائمة</button>
+    </div>`;
+  show("result");
+  const n=$("#rNext");if(n)n.onclick=()=>startLevel(i+1);
+  $("#rAgain").onclick=()=>startLevel(i);
+  $("#rHome").onclick=goHome;
+}
+function goHome(){renderHome();show("home")}
+
+/* ---------- الأحداث ---------- */
+$("#map").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled){sfx.tap();startLevel(+t.dataset.i)}});
+$("#goBtn").addEventListener("click",()=>{
+  sfx.tap();
+  const next=LEVELS.findIndex((_,k)=>!S.stars[k]);
+  startLevel(next<0?0:next);
+});
+$("#quit").addEventListener("click",goHome);
+$("#snd").addEventListener("click",()=>{S.sound=!S.sound;save();$("#snd").innerHTML=sndSvg(S.sound);sfx.tap()});
+
+renderHome();
+</script>
+
+</body></html>
